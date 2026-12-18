@@ -1,23 +1,42 @@
-# Next.js + Tailwind CSS Example
+# Laksh Shrivastava — Portfolio
 
-This example shows how to use [Tailwind CSS](https://tailwindcss.com/) [(v3.0)](https://tailwindcss.com/blog/tailwindcss-v3) with Next.js. It follows the steps outlined in the official [Tailwind docs](https://tailwindcss.com/docs/guides/nextjs).
+Personal site for Laksh Shrivastava, Sr. Data Engineer & AI/ML Engineer.
+Next.js (App Router) · TypeScript · plain CSS · Lenis smooth scroll. Deployed on Vercel.
 
-## Deploy your own
-
-Deploy the example using [Vercel](https://vercel.com?utm_source=github&utm_medium=readme&utm_campaign=next-example) or preview live with [StackBlitz](https://stackblitz.com/github/vercel/next.js/tree/canary/examples/with-tailwindcss)
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/git/external?repository-url=https://github.com/vercel/next.js/tree/canary/examples/with-tailwindcss&project-name=with-tailwindcss&repository-name=with-tailwindcss)
-
-## How to use
-
-Execute [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) with [npm](https://docs.npmjs.com/cli/init), [Yarn](https://yarnpkg.com/lang/en/docs/cli/create/), or [pnpm](https://pnpm.io) to bootstrap the example:
+## Run locally
 
 ```bash
-npx create-next-app --example with-tailwindcss with-tailwindcss-app
-# or
-yarn create next-app --example with-tailwindcss with-tailwindcss-app
-# or
-pnpm create next-app --example with-tailwindcss with-tailwindcss-app
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-Deploy it to the cloud with [Vercel](https://vercel.com/new?utm_source=github&utm_medium=readme&utm_campaign=next-example) ([Documentation](https://nextjs.org/docs/deployment)).
+## Editing content
+
+All copy, links and projects live in **`lib/content.ts`**. Components only handle layout.
+
+- Hero line, intro, marquee words, stats and principles: `hero`, `marquee`, `about`
+- Case studies: `projects`. Each one picks an illustrative visual via `visual`
+- WebTalker feature section: `webtalker`
+- Experience and toolkit: `experience`, `toolkit`
+- Email, LinkedIn, GitHub, résumé path and status line: `site`
+
+The résumé served by the site is `public/Laksh_Shrivastava_Resume.pdf`. Replace that file to update it.
+
+## Structure
+
+```
+app/
+  layout.tsx             fonts, metadata, JSON-LD
+  page.tsx               section order
+  globals.css            the whole design system
+  opengraph-image.tsx    1200×630 social card (used by LinkedIn and X previews)
+  icon.svg, robots.ts, sitemap.ts
+components/
+  Hero.tsx, Sections.tsx, Header.tsx
+  Visuals.tsx            illustrative UI recreations for client work
+  Effects.tsx            smooth scroll and scroll reveals
+lib/content.ts           all copy
+```
+
+Client visuals are illustrative recreations. No client data is used.
